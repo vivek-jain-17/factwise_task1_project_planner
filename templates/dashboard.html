@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Planner</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8faff;--line:#e4e8f0;--text:#202b3c;--muted:#738096;--blue:#3867d6;--blue-soft:#edf3ff;--green:#16845b;--red:#c94c58;--amber:#a96b12;--shadow:0 2px 8px rgba(27,43,70,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}.shell{max-width:1480px;margin:auto;padding:25px 26px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:#315fcb;color:white;display:grid;place-items:center;font-size:21px;font-weight:800}.brand h1{font-size:22px;margin:0}.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px;background:white}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 0 22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:14px 17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;margin-top:3px}.layout{display:grid;grid-template-columns:215px 1fr;gap:18px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;height:max-content;position:sticky;top:15px;box-shadow:var(--shadow)}.nav{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:#657187;padding:11px 12px;border-radius:8px;text-align:left;cursor:pointer;font:inherit}.nav.active,.nav:hover{background:var(--blue-soft);color:#2856b8}.nav b{font-size:16px;width:22px}.content{min-width:0}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 15px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:3px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{padding:17px;min-width:0}.panel h3{margin:0 0 13px;font-size:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:#657187}input,select,textarea{width:100%;background:#fff;border:1px solid #d8deea;border-radius:8px;color:var(--text);padding:10px 11px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#6c91e8;box-shadow:0 0 0 3px #3867d615}textarea{min-height:70px;resize:vertical}select[multiple]{min-height:100px}button.primary,button.secondary,button.danger{border:0;border-radius:8px;padding:9px 13px;font-weight:650;cursor:pointer;font:inherit}.primary{background:#3867d6;color:white}.primary:hover{background:#2c57bd}.secondary{background:#edf1f8;color:#34435b}.danger{background:#fff0f1;color:#b43e4b}.actions{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap}.hint{font-size:11px;color:var(--muted);margin-top:7px}.result{margin:12px 0 0;padding:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;color:#42516a;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}.result:empty{display:none}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #edf0f5;white-space:nowrap}th{font-size:11px;color:#78859a;text-transform:uppercase;letter-spacing:.55px}td{color:#39465a}.empty{color:var(--muted);padding:18px;text-align:center}.status{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f6ef;color:#18794e;font-size:11px;font-weight:650}.status.closed{background:#fff0f1;color:#b43e4b}.toast{position:fixed;right:22px;bottom:22px;background:#fff;border:1px solid #dce3ee;padding:13px 17px;border-radius:10px;max-width:380px;box-shadow:0 12px 40px #24334b20;display:none;z-index:50}.toast.error{border-color:#e3a8ae;color:#a52f3b}.refresh{font-size:12px;color:var(--blue);cursor:pointer}.footer{text-align:center;color:#8a95a7;font-size:11px;margin-top:26px}
+/* Jira-inspired board */
+.kanban-wrap{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:17px;box-shadow:var(--shadow)}.kanban-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.kanban-title h3{margin:0;font-size:16px}.kanban-title p{margin:3px 0 0;color:var(--muted);font-size:12px}.board-picker{max-width:290px}.kanban{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:12px;align-items:start;overflow-x:auto;padding-bottom:3px}.kanban-col{background:#f5f7fb;border:1px solid #e8ecf3;border-radius:10px;min-height:240px;padding:10px}.kanban-col.drag-over{background:#edf3ff;border-color:#8eacee}.col-head{display:flex;align-items:center;justify-content:space-between;margin:1px 2px 10px;font-size:12px;font-weight:750;color:#536178;text-transform:uppercase;letter-spacing:.45px}.col-count{background:#e8edf5;border-radius:20px;padding:2px 8px;color:#69768b}.task-stack{display:flex;flex-direction:column;gap:8px;min-height:185px}.task-card{background:white;border:1px solid #e1e6ef;border-radius:9px;padding:11px 12px;cursor:grab;box-shadow:0 1px 3px #1c2d4810;transition:border-color .15s,box-shadow .15s}.task-card:hover{border-color:#a9bee9;box-shadow:0 4px 12px #243c6414}.task-card:active{cursor:grabbing}.task-card.dragging{opacity:.45}.task-card-title{font-size:13px;font-weight:650;color:#26354b;margin-bottom:7px}.task-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#7a879a;font-size:11px}.assignee{display:flex;align-items:center;gap:6px;min-width:0}.avatar{width:23px;height:23px;border-radius:50%;background:#e8efff;color:#315fbd;display:grid;place-items:center;font-size:10px;font-weight:750;flex:none}.task-key{font-size:10px;color:#8793a6}.task-detail{display:none;margin-top:14px;border:1px solid #dce5f5;border-radius:10px;background:#f9fbff;padding:15px}.task-detail.open{display:block}.detail-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.detail-head h4{margin:0;font-size:15px}.detail-close{border:0;background:transparent;color:#78859a;font-size:20px;cursor:pointer}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.detail-item small{display:block;color:#8290a4;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.detail-item strong{font-size:12px;font-weight:600}.detail-description{margin:12px 0;color:#58667b;font-size:13px}.detail-actions{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.detail-actions .field{min-width:180px}.closed-note{font-size:12px;color:#9b5960;background:#fff3f4;border:1px solid #f1dadd;padding:9px 11px;border-radius:8px;margin-top:10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.shell{padding:17px 12px}.detail-grid{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(3,260px)}}
+
+/* Soft Jira-inspired colour system */
+:root{
+ --bg:#eef2fa;--panel:#ffffff;--panel2:#f6f8ff;--line:#dfe6f3;
+ --text:#202d43;--muted:#71809a;--blue:#4169df;--blue-soft:#eaf0ff;
+ --green:#168768;--red:#c94c58;--amber:#a96b12;
+ --shadow:0 5px 18px rgba(48,67,112,.07)
+}
+body{background:linear-gradient(135deg,#edf2fb 0%,#f4f2fb 48%,#eef5fb 100%);background-attachment:fixed}
+.shell{max-width:1540px}
+.brand h1{letter-spacing:-.45px}
+.logo{background:linear-gradient(145deg,#5278e8,#755bd5);box-shadow:0 5px 12px #536bd333}
+.pill{background:#f5f7ff;border-color:#e1e7f7}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#f7f9ff 100%);border-color:#e0e7f5}
+.stat:after{content:"";position:absolute;right:-20px;top:-28px;width:86px;height:86px;border-radius:50%;background:#e8efff;opacity:.85}
+.stat:nth-child(2){background:linear-gradient(145deg,#fff 0%,#f3fbf8 100%)}
+.stat:nth-child(2):after{background:#e2f5ee}
+.stat:nth-child(3){background:linear-gradient(145deg,#fff 0%,#fff9ef 100%)}
+.stat:nth-child(3):after{background:#fff0d7}
+.stat:nth-child(4){background:linear-gradient(145deg,#fff 0%,#faf5ff 100%)}
+.stat:nth-child(4):after{background:#f0e5ff}
+.stat strong{position:relative;z-index:1;color:#304d91}
+.stat:nth-child(2) strong{color:#168768}.stat:nth-child(3) strong{color:#a96b12}.stat:nth-child(4) strong{color:#7952b8}
+.side{background:linear-gradient(180deg,#fff 0%,#f7f8ff 100%);border-color:#dfe6f3}
+.nav{transition:background .15s,color .15s,transform .15s}
+.nav:hover{background:#f0f3ff;transform:translateX(2px)}
+.nav.active{background:linear-gradient(90deg,#e7edff,#f0edff);color:#345bd0;font-weight:650;box-shadow:inset 3px 0 #5576e4}
+.panel{background:linear-gradient(155deg,#fff 0%,#fbfcff 100%);border-color:#e0e6f1;box-shadow:0 4px 16px rgba(48,67,112,.055)}
+.panel h3{color:#2d3d59}
+input,select,textarea{background:#fbfcff;border-color:#dce3f0}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:#7e99ed;box-shadow:0 0 0 3px #5578e51a}
+.primary{background:linear-gradient(105deg,#4169df,#5c63d8);box-shadow:0 3px 8px #4169df25}
+.primary:hover{background:linear-gradient(105deg,#355bcf,#4f55c9);transform:translateY(-1px)}
+.secondary{background:#edf1ff;color:#405db0;border:1px solid #dfe6ff!important}
+.secondary:hover{background:#e4eaff}
+.danger{background:#fff0f1;color:#b43e4b}
+.result{background:#f2f6ff;border-color:#e0e8fb}
+th{background:#f5f7fc}
+.status{background:#e4f6ee;color:#167653}
+.status.closed{background:#fff0f1;color:#b43e4b}
+/* Kanban columns get distinct, low-saturation status colours */
+.kanban-wrap{background:linear-gradient(145deg,#fff 0%,#f8f9ff 100%);border-color:#dfe6f3;box-shadow:0 7px 22px rgba(48,67,112,.07)}
+.kanban-col{min-height:260px;padding:12px;border-radius:12px}
+.kanban-col:nth-child(1){background:#f0f4ff;border-color:#e0e8ff}
+.kanban-col:nth-child(2){background:#fff7e9;border-color:#f8e9c9}
+.kanban-col:nth-child(3){background:#edf8f3;border-color:#dcefe5}
+.kanban-col:nth-child(1).drag-over{background:#e5edff;border-color:#8ba7f0}
+.kanban-col:nth-child(2).drag-over{background:#fff0d5;border-color:#e7bd72}
+.kanban-col:nth-child(3).drag-over{background:#e1f4e9;border-color:#83c7a4}
+.kanban-col:nth-child(1) .col-count{background:#dfe8ff;color:#4163bd}
+.kanban-col:nth-child(2) .col-count{background:#ffedc9;color:#9a6818}
+.kanban-col:nth-child(3) .col-count{background:#d9f0e3;color:#237a55}
+.task-card{border-color:#e1e6f0;box-shadow:0 2px 6px rgba(37,54,91,.055)}
+.task-card:hover{border-color:#9eb3ef;box-shadow:0 7px 16px rgba(51,76,137,.12);transform:translateY(-1px)}
+.task-card-title{color:#263854}
+.avatar{background:#e8edff;color:#415fc0}
+.task-detail{background:linear-gradient(145deg,#f6f8ff,#f5f3ff);border-color:#dfe5fb}
+.detail-item{background:#fff;border:1px solid #e7eaf4;border-radius:8px;padding:8px 10px}
+.closed-note{background:#fff4f3}
+.toast{background:#fff;border-color:#dfe6f3}
+.refresh{padding:7px 10px;border-radius:8px;background:#eaf0ff;color:#4164c5}
+.refresh:hover{background:#dfe8ff}
+@media(max-width:650px){.stat strong{font-size:23px}.kanban-wrap{padding:12px}}
+
+
+/* Section-specific colour accents: distinct identities for Overview, Users, Teams, Boards and Tasks */
+.nav[data-tab="overview"].active{background:linear-gradient(90deg,#e8efff,#f1f5ff);color:#365fc3;box-shadow:inset 3px 0 #5278e8}
+.nav[data-tab="users"].active{background:linear-gradient(90deg,#e9f5ff,#f1f9ff);color:#2876ae;box-shadow:inset 3px 0 #48a1d8}
+.nav[data-tab="teams"].active{background:linear-gradient(90deg,#e8f7f0,#f1fbf6);color:#21805c;box-shadow:inset 3px 0 #42aa7c}
+.nav[data-tab="boards"].active{background:linear-gradient(90deg,#fff2e4,#fff8ef);color:#a66a22;box-shadow:inset 3px 0 #e5a34d}
+.nav[data-tab="tasks"].active{background:linear-gradient(90deg,#f2ebff,#f8f4ff);color:#7650b5;box-shadow:inset 3px 0 #9a75d5}
+
+/* Overview cards */
+#overview .panel:nth-child(1){background:linear-gradient(145deg,#fff,#f0f6ff);border-top:3px solid #6c91e8}
+#overview .panel:nth-child(2){background:linear-gradient(145deg,#fff,#eff9f4);border-top:3px solid #61b88e}
+#overview .panel:nth-child(3){background:linear-gradient(145deg,#fff,#fff6e9);border-top:3px solid #e6ae5b}
+#overview .panel:nth-child(4){background:linear-gradient(145deg,#fff,#f6f0ff);border-top:3px solid #a68ade}
+#overview .panel:nth-child(1) h3{color:#4268b8}
+#overview .panel:nth-child(2) h3{color:#28805d}
+#overview .panel:nth-child(3) h3{color:#a66b25}
+#overview .panel:nth-child(4) h3{color:#7959b5}
+
+/* User section: sky blue */
+#users .panel{background:linear-gradient(150deg,#fff 0%,#f3f9ff 100%);border-color:#dcebf8}
+#users .panel h3{color:#347eae}
+#users .panel .primary{background:linear-gradient(105deg,#378fc5,#4c9fce)}
+#users .panel .primary:hover{background:linear-gradient(105deg,#287dad,#3b8fbe)}
+#users .panel .secondary{background:#e8f4fc;color:#2876a8;border-color:#d4e9f7!important}
+#users .panel .result{background:#edf7fd;border-color:#d9ebf7}
+#users .panel:has(#usersTable){border-top:3px solid #65a9d2}
+
+/* Team section: mint green */
+#teams .panel{background:linear-gradient(150deg,#fff 0%,#f1faf5 100%);border-color:#dceee4}
+#teams .panel h3{color:#287b59}
+#teams .panel .primary{background:linear-gradient(105deg,#27966c,#42ad80)}
+#teams .panel .primary:hover{background:linear-gradient(105deg,#20835e,#35996f)}
+#teams .panel .secondary{background:#e5f5ec;color:#247751;border-color:#d2ecdd!important}
+#teams .panel .result{background:#edf8f1;border-color:#d9eee1}
+#teams .panel:has(#teamsTable){border-top:3px solid #65b58d}
+#teams .panel .danger{background:#fff0ef;color:#b34e4c}
+
+/* Boards section: warm amber */
+#boards>.section-head h2{color:#a66b25}
+#boards .cards>.panel{background:linear-gradient(150deg,#fff 0%,#fff9f0 100%);border-color:#f1e4d1}
+#boards .cards>.panel h3{color:#9b6b32}
+#boards .cards>.panel .primary{background:linear-gradient(105deg,#d58b37,#e4a34f)}
+#boards .cards>.panel .primary:hover{background:linear-gradient(105deg,#c47a2c,#d3913f)}
+#boards .cards>.panel .secondary{background:#fff0d9;color:#99621e;border-color:#f4dfbd!important}
+#boards .cards>.panel .result{background:#fff7e9;border-color:#f1e4cb}
+#boards .kanban-wrap{border-top:3px solid #e3a34e;background:linear-gradient(145deg,#fff 0%,#fffdfa 100%)}
+#boards .task-detail{background:linear-gradient(145deg,#fffaf1,#fff6e9);border-color:#f0dfc3}
+#boards .detail-item{background:#fff;border-color:#f0e5d4}
+
+/* Tasks section: lavender */
+#tasks>.section-head h2{color:#7854b4}
+#tasks .panel{background:linear-gradient(150deg,#fff 0%,#f8f4ff 100%);border-color:#e8def6}
+#tasks .panel h3{color:#7854b4}
+#tasks .panel .primary{background:linear-gradient(105deg,#8060c4,#9a79d5)}
+#tasks .panel .primary:hover{background:linear-gradient(105deg,#704fb5,#8968c7)}
+#tasks .panel .secondary{background:#f0e9fb;color:#7652b3;border-color:#e3d8f4!important}
+#tasks .panel .result{background:#f5efff;border-color:#e8def7}
+#tasks .panel:has(#tasksTable){border-top:3px solid #a88bd5}
+
+/* Keep tables and form controls readable while carrying the section accent */
+#users th{background:#eaf5fc;color:#397da8}
+#teams th{background:#eaf7ef;color:#347e5e}
+#boards th{background:#fff4e3;color:#9a6a2d}
+#tasks th{background:#f2ebfc;color:#7859ae}
+#users input:focus,#users select:focus,#users textarea:focus{border-color:#68a9d2;box-shadow:0 0 0 3px #68a9d222}
+#teams input:focus,#teams select:focus,#teams textarea:focus{border-color:#66b58c;box-shadow:0 0 0 3px #66b58c22}
+#boards input:focus,#boards select:focus,#boards textarea:focus{border-color:#dfa454;box-shadow:0 0 0 3px #dfa45422}
+#tasks input:focus,#tasks select:focus,#tasks textarea:focus{border-color:#a88bd5;box-shadow:0 0 0 3px #a88bd522}
+
+
+/* Interactive creation / editing cards */
+.form-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:22px;border-radius:16px;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+ box-shadow:0 7px 22px rgba(48,67,112,.065)
+}
+.form-card:before{
+ content:"";position:absolute;z-index:-1;right:-42px;top:-48px;
+ width:150px;height:150px;border-radius:50%;opacity:.68;
+ transition:transform .25s ease
+}
+.form-card:after{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+ border-radius:16px 0 0 16px
+}
+.form-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(48,67,112,.11)}
+.form-card:hover:before{transform:scale(1.18) translate(-5px,5px)}
+.form-card h3{position:relative;font-size:17px!important;margin:4px 0 17px!important;letter-spacing:-.2px}
+.card-kicker{
+ display:inline-flex;align-items:center;gap:6px;margin-bottom:3px;
+ padding:4px 9px;border-radius:20px;font-size:9px;font-weight:800;
+ letter-spacing:1px
+}
+.form-card .field{position:relative}
+.form-card label{font-weight:650;font-size:11px;letter-spacing:.15px}
+.form-card input,.form-card select,.form-card textarea{
+ border-radius:10px;padding:11px 12px;transition:border-color .18s,box-shadow .18s,background .18s
+}
+.form-card input:hover,.form-card select:hover,.form-card textarea:hover{border-color:#b9c7df;background:#fff}
+.form-card button{min-height:40px;border-radius:10px!important;font-weight:700!important;transition:transform .16s,filter .16s,box-shadow .16s}
+.form-card button:hover{filter:saturate(1.08);transform:translateY(-1px);box-shadow:0 5px 12px rgba(40,60,100,.12)}
+.form-card button:active{transform:translateY(0) scale(.99)}
+.create-card{background:linear-gradient(145deg,#fff 0%,#f7faff 100%);border-color:#dce6fa}
+.create-card:before{background:radial-gradient(circle,#dce8ff 0%,#edf3ff 68%,transparent 70%)}
+.create-card:after{background:linear-gradient(180deg,#5278e8,#8b75e8)}
+.create-card .card-kicker{background:#e8efff;color:#3c61c5}
+.create-card h3{color:#2e4f9b}
+.create-card .primary{background:linear-gradient(105deg,#426ce0,#6475e5)}
+.update-card{background:linear-gradient(145deg,#fff 0%,#fbf8ff 100%);border-color:#e8def8}
+.update-card:before{background:radial-gradient(circle,#eee2ff 0%,#f7f0ff 68%,transparent 70%)}
+.update-card:after{background:linear-gradient(180deg,#8b65cf,#b17bd5)}
+.update-card .card-kicker{background:#f1eaff;color:#7952b8}
+.update-card h3{color:#704ca9}
+.update-card .secondary{background:linear-gradient(105deg,#eee7ff,#e9eaff)!important;color:#6848a6;border:1px solid #e2d7f7!important}
+.manage-card{background:linear-gradient(145deg,#fff 0%,#f3fbf8 100%);border-color:#d9eee5}
+.manage-card:before{background:radial-gradient(circle,#d9f3e7 0%,#edfaf4 68%,transparent 70%)}
+.manage-card:after{background:linear-gradient(180deg,#2caa80,#74c9a6)}
+.manage-card .card-kicker{background:#e2f6ed;color:#197b59}
+.manage-card h3{color:#267455}
+.manage-card .primary{background:linear-gradient(105deg,#249b73,#39b28a)}
+.manage-card .danger{background:#fff0f1;border:1px solid #f4dadd}
+.user-create .card-kicker{background:#e9f1ff;color:#3768c9}
+.team-create:after{background:linear-gradient(180deg,#20a77d,#75c9a6)}
+.team-create .card-kicker{background:#e3f7ef;color:#187a59}
+.board-create:after{background:linear-gradient(180deg,#e4a13b,#f0c46d)}
+.board-create .card-kicker{background:#fff2dc;color:#a46b18}
+.board-create h3{color:#94621b}
+.board-create:before{background:radial-gradient(circle,#ffebc8 0%,#fff6e8 68%,transparent 70%)}
+.task-create:after{background:linear-gradient(180deg,#4c79e7,#72a5ee)}
+.task-create .card-kicker{background:#e8f1ff;color:#3d68c5}
+.task-update:after{background:linear-gradient(180deg,#9068d1,#c08bdc)}
+.task-update .card-kicker{background:#f1eaff;color:#7952b8}
+.board-actions .secondary{background:#fff1dc;color:#986117;border:1px solid #f5e4c6!important}
+.board-actions .primary{background:linear-gradient(105deg,#426ce0,#6475e5)}
+@media(prefers-reduced-motion:reduce){.form-card,.form-card:before,.form-card button{transition:none}}
+
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">P</div><div><h1>Project Planner</h1></div></div></header>
+
+<section class="stats"><div class="stat"><span>Total users</span><strong id="countUsers">—</strong></div><div class="stat"><span>Teams</span><strong id="countTeams">—</strong></div><div class="stat"><span>Open boards</span><strong id="countBoards">—</strong></div><div class="stat"><span>Total tasks</span><strong id="countTasks">—</strong></div></section>
+<div class="layout"><aside class="side">
+<button class="nav active" data-tab="overview"><b>⌂</b> Overview</button><button class="nav" data-tab="users"><b>♙</b> Users</button><button class="nav" data-tab="teams"><b>♧</b> Teams</button><button class="nav" data-tab="boards"><b>▦</b> Boards</button><button class="nav" data-tab="tasks"><b>✓</b> Tasks</button>
+</aside><div class="content">
+<section class="section active" id="overview"><div class="section-head"><div><h2>Overview</h2></div><span class="refresh" onclick="loadData()">↻ Refresh data</span></div><div class="cards"><div class="panel"><h3>Recent users</h3><div id="recentUsers" class="table-wrap"></div></div><div class="panel"><h3>Teams</h3><div id="recentTeams" class="table-wrap"></div></div><div class="panel"><h3>Project boards</h3><div id="recentBoards" class="table-wrap"></div></div><div class="panel"><h3>Tasks</h3><div id="recentTasks" class="table-wrap"></div></div></div></section>
+<section class="section" id="users"><div class="section-head"><div><h2>User management</h2><p>Create users and update display names.</p></div></div><div class="cards"><div class="panel form-card create-card user-create"><div class="card-kicker">＋ NEW PROFILE</div><h3>Create user</h3><form id="createUser" class="form-grid"><div class="field"><label>Username</label><input name="name" maxlength="64" required placeholder="e.g. vivek"></div><div class="field"><label>Display name</label><input name="display_name" maxlength="64" required placeholder="e.g. Vivek Jain"></div><div class="field full"><button class="primary">＋ Create user</button></div></form></div><div class="panel form-card update-card user-update"><div class="card-kicker">✎ EDIT PROFILE</div><h3>Update display name</h3><form id="updateUser" class="form-grid"><div class="field full"><label>Select user</label><select name="id" id="userUpdateSelect" required></select></div><div class="field full"><label>New display name</label><input name="display_name" maxlength="128" required></div><div class="field full"><button class="secondary">Save changes</button></div></form></div>
+<div class="panel"><h3>Describe user</h3><form id="describeUser" class="form-grid"><div class="field full"><label>Select user</label><select id="describeUserSelect" required></select></div><div class="field full"><button class="secondary" type="submit">View user details</button></div></form><pre class="result" id="describeUserResult">Select a user to view details.</pre></div>
+<div class="panel"><h3>Get user's teams</h3><form id="userTeamsForm" class="form-grid"><div class="field full"><label>Select user</label><select id="userTeamsSelect" required></select></div><div class="field full"><button class="secondary" type="submit">View teams</button></div></form><div id="userTeamsResult" class="table-wrap result">Select a user to view their teams.</div></div>
+<div class="panel" style="grid-column:1/-1"><h3>All users</h3><div id="usersTable" class="table-wrap"></div></div></div></section>
+<section class="section" id="teams"><div class="section-head"><div><h2>Team management</h2><p>Create teams and manage their members.</p></div></div><div class="cards"><div class="panel form-card create-card team-create"><div class="card-kicker">♧ NEW GROUP</div><h3>Create team</h3><form id="createTeam" class="form-grid"><div class="field"><label>Team name</label><input name="name" maxlength="64" required></div><div class="field"><label>Admin</label><select name="admin" id="teamAdmin" required></select></div><div class="field full"><label>Description</label><textarea name="description" maxlength="128"></textarea></div><div class="field full"><button class="primary">＋ Create team</button></div></form></div><div class="panel form-card manage-card team-members"><div class="card-kicker">⇄ TEAM ACCESS</div><h3>Add / remove members</h3><form id="teamMembers" class="form-grid"><div class="field full"><label>Team</label><select name="id" id="memberTeam" required></select></div><div class="field full"><label>Select users (Ctrl/Cmd for multiple)</label><select name="users" id="memberUsers" multiple required></select></div><div class="field full actions"><button class="primary" type="button" onclick="changeMembers('add')">Add selected</button><button class="danger" type="button" onclick="changeMembers('remove')">Remove selected</button></div></form></div>
+<div class="panel"><h3>Describe team</h3><form id="describeTeam" class="form-grid"><div class="field full"><label>Select team</label><select id="describeTeamSelect" required></select></div><div class="field full"><button class="secondary" type="submit">View team details</button></div></form><pre class="result" id="describeTeamResult">Select a team to view details.</pre></div>
+<div class="panel form-card update-card team-update"><div class="card-kicker">✎ EDIT GROUP</div><h3>Update team</h3><form id="updateTeam" class="form-grid"><div class="field full"><label>Select team</label><select name="id" id="updateTeamSelect" required></select></div><div class="field"><label>New team name (optional)</label><input name="name" maxlength="64" placeholder="Leave blank to keep current"></div><div class="field"><label>New admin (optional)</label><select name="admin" id="updateTeamAdmin"><option value="">Keep current admin</option></select></div><div class="field full"><label>New description (optional)</label><textarea name="description" maxlength="128" placeholder="Leave blank to keep current"></textarea></div><div class="field full"><button class="secondary">Save team changes</button></div></form><p class="hint">Only filled fields are updated. To intentionally clear the description, enter a single space.</p></div>
+<div class="panel"><h3>List team members</h3><form id="teamUsersForm" class="form-grid"><div class="field full"><label>Select team</label><select id="teamUsersSelect" required></select></div><div class="field full"><button class="secondary" type="submit">View members</button></div></form><div id="teamUsersResult" class="table-wrap result">Select a team to view its members.</div></div>
+<div class="panel" style="grid-column:1/-1"><h3>All teams</h3><div id="teamsTable" class="table-wrap"></div></div></div></section>
+<section class="section" id="boards"><div class="section-head"><div><h2>Project boards</h2><p>Plan work, track progress and move tasks across stages.</p></div></div>
+<div class="kanban-wrap"><div class="kanban-top"><div class="kanban-title"><h3>Board workspace</h3><p>Drag a task between columns to update its status. Select a card to view its details.</p></div><div class="board-picker"><select id="kanbanBoardSelect" aria-label="Choose board"></select></div></div><div id="kanbanBoardMeta" class="muted" style="font-size:12px;margin:-4px 0 12px"></div><div class="kanban" id="kanbanBoard"><div class="kanban-col"><div class="col-head">To do <span class="col-count">0</span></div><div class="task-stack"></div></div><div class="kanban-col"><div class="col-head">In progress <span class="col-count">0</span></div><div class="task-stack"></div></div><div class="kanban-col"><div class="col-head">Done <span class="col-count">0</span></div><div class="task-stack"></div></div></div>
+<div class="task-detail" id="taskDetail"><div class="detail-head"><div><h4 id="detailTitle">Task details</h4><span class="task-key" id="detailKey"></span></div><button class="detail-close" type="button" onclick="closeTaskDetail()" aria-label="Close details">×</button></div><div class="detail-grid"><div class="detail-item"><small>Assignee</small><strong id="detailAssignee">—</strong></div><div class="detail-item"><small>Board</small><strong id="detailBoard">—</strong></div><div class="detail-item"><small>Created</small><strong id="detailCreated">—</strong></div><div class="detail-item"><small>Current status</small><strong id="detailStatus">—</strong></div></div><p class="detail-description" id="detailDescription"></p><div class="detail-actions"><div class="field"><label for="detailStatusSelect">Change status</label><select id="detailStatusSelect"><option value="OPEN">To do</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETE">Done</option></select></div><button class="primary" type="button" onclick="saveDetailStatus()">Save status</button></div></div></div>
+<div class="cards"><div class="panel form-card create-card board-create"><div class="card-kicker">▦ NEW WORKSPACE</div><h3>Create board</h3><form id="createBoard" class="form-grid"><div class="field"><label>Board name</label><input name="name" maxlength="64" required></div><div class="field"><label>Team</label><select name="team_id" id="boardTeam" required></select></div><div class="field full"><label>Description</label><textarea name="description" maxlength="128"></textarea></div><div class="field full"><button class="primary">＋ Create board</button></div></form></div><div class="panel form-card manage-card board-actions"><div class="card-kicker">⚙ BOARD TOOLS</div><h3>Board actions</h3><form id="boardAction" class="form-grid"><div class="field full"><label>Select board</label><select name="id" id="boardSelect" required></select></div><div class="field full actions"><button class="secondary" type="button" onclick="boardAction('close')">Close board</button><button class="primary" type="button" onclick="boardAction('export')">Export TXT</button></div><p class="hint field full">A board can only be closed after every task is COMPLETE.</p></form></div><div class="panel" style="grid-column:1/-1"><h3>All boards</h3><div id="boardsTable" class="table-wrap"></div></div></div></section>
+<section class="section" id="tasks"><div class="section-head"><div><h2>Task management</h2><p>Assign tasks to team members and update progress.</p></div></div><div class="cards"><div class="panel form-card create-card task-create"><div class="card-kicker">＋ NEW WORK ITEM</div><h3>Create task</h3><form id="createTask" class="form-grid"><div class="field full"><label>Board</label><select name="board_id" id="taskBoard" required></select></div><div class="field"><label>Task title</label><input name="title" maxlength="64" required></div><div class="field"><label>Assignee</label><select name="user_id" id="taskUser" required></select></div><div class="field full"><label>Description</label><textarea name="description" maxlength="128"></textarea></div><div class="field full"><button class="primary">＋ Add task</button></div></form></div><div class="panel form-card update-card task-update"><div class="card-kicker">↻ PROGRESS CONTROL</div><h3>Update task status</h3><form id="updateTask" class="form-grid"><div class="field full"><label>Task</label><select name="id" id="taskSelect" required></select></div><div class="field full"><label>New status</label><select name="status"><option>OPEN</option><option>IN_PROGRESS</option><option>COMPLETE</option></select></div><div class="field full"><button class="secondary">Update status</button></div></form></div><div class="panel" style="grid-column:1/-1"><h3>All tasks</h3><div id="tasksTable" class="table-wrap"></div></div></div></section>
+</div></div><div class="footer">Project Planner · Django · JSON persistence</div></main><div class="toast" id="toast"></div>
+<script>
+let DATA={users:[],teams:[],boards:[],tasks:[]};
+const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.className='toast'+(error?' error':'');t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',4200)}
+function options(id,items,labelFn,placeholder){const el=$(id),old=el.value;el.innerHTML=(placeholder?`<option value="">${placeholder}</option>`:'')+items.map(x=>`<option value="${esc(x.id)}">${esc(labelFn(x))}</option>`).join('');if(items.some(x=>x.id===old))el.value=old}
+function table(items,cols){if(!items.length)return '<div class="empty">No records yet.</div>';return `<table><thead><tr>${cols.map(c=>`<th>${c.label}</th>`).join('')}</tr></thead><tbody>${items.map(x=>`<tr>${cols.map(c=>`<td>${c.render?c.render(x):esc(x[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+async function api(url,method='GET',body=null){const res=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):null});let data;const raw=await res.text();try{data=raw?JSON.parse(raw):{}}catch{data={message:raw}}if(!res.ok)throw new Error(data.error||data.message||`Request failed (${res.status})`);return data}
+async function loadData(){try{DATA=await api('/api/ui/data/');$('countUsers').textContent=DATA.users.length;$('countTeams').textContent=DATA.teams.length;$('countBoards').textContent=DATA.boards.filter(b=>b.status==='OPEN').length;$('countTasks').textContent=DATA.tasks.length;
+options('userUpdateSelect',DATA.users,u=>`${u.display_name} (@${u.name})`,'Choose user');options('describeUserSelect',DATA.users,u=>`${u.display_name} (@${u.name})`,'Choose user');options('userTeamsSelect',DATA.users,u=>`${u.display_name} (@${u.name})`,'Choose user');options('teamAdmin',DATA.users,u=>`${u.display_name} (@${u.name})`,'Choose admin');options('memberTeam',DATA.teams,t=>t.name,'Choose team');options('describeTeamSelect',DATA.teams,t=>t.name,'Choose team');options('updateTeamSelect',DATA.teams,t=>t.name,'Choose team');options('teamUsersSelect',DATA.teams,t=>t.name,'Choose team');options('updateTeamAdmin',DATA.users,u=>`${u.display_name} (@${u.name})`,'Keep current admin');options('memberUsers',DATA.users,u=>`${u.display_name} (@${u.name})`);options('boardTeam',DATA.teams,t=>t.name,'Choose team');options('boardSelect',DATA.boards,b=>`${b.name} · ${b.status}`,'Choose board');options('kanbanBoardSelect',DATA.boards,b=>`${b.name}${b.status==='CLOSED'?' · CLOSED':''}`,'Choose a board');options('taskBoard',DATA.boards.filter(b=>b.status==='OPEN'),b=>b.name,'Choose open board');options('taskUser',DATA.users,u=>`${u.display_name} (@${u.name})`,'Choose assignee');options('taskSelect',DATA.tasks,t=>`${t.title} · ${t.status}`,'Choose task');
+$('recentUsers').innerHTML=table(DATA.users.slice(-5).reverse(),[{label:'Name',key:'display_name'},{label:'Username',key:'name'}]);$('recentTeams').innerHTML=table(DATA.teams.slice(-5).reverse(),[{label:'Team',key:'name'},{label:'Members',render:t=>t.members.length}]);$('recentBoards').innerHTML=table(DATA.boards.slice(-5).reverse(),[{label:'Board',key:'name'},{label:'Status',render:b=>`<span class="status ${b.status==='CLOSED'?'closed':''}">${b.status}</span>`}]);$('recentTasks').innerHTML=table(DATA.tasks.slice(-5).reverse(),[{label:'Task',key:'title'},{label:'Status',key:'status'}]);
+renderKanban();
+$('usersTable').innerHTML=table(DATA.users,[{label:'Display name',key:'display_name'},{label:'Username',key:'name'},{label:'Created',key:'creation_time'}]);$('teamsTable').innerHTML=table(DATA.teams,[{label:'Team',key:'name'},{label:'Members',render:t=>t.members.length},{label:'Admin',render:t=>DATA.users.find(u=>u.id===t.admin)?.display_name||t.admin}]);$('boardsTable').innerHTML=table(DATA.boards,[{label:'Board',key:'name'},{label:'Team',render:b=>DATA.teams.find(t=>t.id===b.team_id)?.name||'—'},{label:'Status',render:b=>`<span class="status ${b.status==='CLOSED'?'closed':''}">${b.status}</span>`}]);$('tasksTable').innerHTML=table(DATA.tasks,[{label:'Task',key:'title'},{label:'Board',render:t=>DATA.boards.find(b=>b.id===t.board_id)?.name||'—'},{label:'Assignee',render:t=>DATA.users.find(u=>u.id===t.user_id)?.display_name||'—'},{label:'Status',key:'status'}]);
+}catch(e){toast(e.message,true)}}
+
+let draggedTaskId=null;let selectedTaskId=null;
+function renderKanban(){
+ const select=$('kanbanBoardSelect');if(!select)return;
+ let boardId=select.value;
+ // On first load, show a board that actually contains tasks instead of silently
+ // defaulting to an empty newly-created board. Prefer an OPEN board with tasks;
+ // if none exists, show the most recently-created board with tasks (read-only if closed).
+ if(!boardId){
+   const boardsWithTasks=DATA.boards.filter(b=>DATA.tasks.some(t=>t.board_id===b.id));
+   const preferred=boardsWithTasks.find(b=>b.status==='OPEN')
+     || boardsWithTasks.slice().sort((a,b)=>(b.creation_time||'').localeCompare(a.creation_time||''))[0]
+     || DATA.boards.find(b=>b.status==='OPEN')
+     || DATA.boards[0];
+   boardId=preferred?.id||'';
+ }
+ select.innerHTML='<option value="">Choose a board</option>'+DATA.boards.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}${b.status==='CLOSED'?' · CLOSED':''}</option>`).join('');
+ if(DATA.boards.some(b=>b.id===boardId))select.value=boardId;else select.value='';
+ const board=DATA.boards.find(b=>b.id===select.value);const host=$('kanbanBoard');
+ if(!board){$('kanbanBoardMeta').textContent='Create a board to start planning tasks.';host.innerHTML=['OPEN','IN_PROGRESS','COMPLETE'].map((st,i)=>`<div class="kanban-col" data-status="${st}"><div class="col-head">${['To do','In progress','Done'][i]} <span class="col-count">0</span></div><div class="task-stack"></div></div>`).join('');closeTaskDetail();return;}
+ const team=DATA.teams.find(t=>t.id===board.team_id);const tasks=DATA.tasks.filter(t=>t.board_id===board.id);
+ $('kanbanBoardMeta').textContent=`${team?.name||'Team'} · ${board.status} · ${tasks.length} task${tasks.length===1?'':'s'}${board.status==='CLOSED'?' · This board is read-only':''}`;
+ const statuses=['OPEN','IN_PROGRESS','COMPLETE'];const labels=['To do','In progress','Done'];
+ host.innerHTML=statuses.map((status,i)=>{const items=tasks.filter(t=>t.status===status);return `<div class="kanban-col" data-status="${status}"><div class="col-head">${labels[i]} <span class="col-count">${items.length}</span></div><div class="task-stack">${items.map(t=>{const user=DATA.users.find(u=>u.id===t.user_id);const initials=(user?.display_name||user?.name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();return `<article class="task-card" draggable="${board.status==='OPEN'}" data-task-id="${esc(t.id)}"><div class="task-card-title">${esc(t.title)}</div><div class="task-card-meta"><span class="assignee"><span class="avatar">${esc(initials)}</span><span>${esc(user?.display_name||user?.name||'Unassigned')}</span></span><span class="task-key">${esc(t.id.slice(0,8))}</span></div></article>`}).join('')}</div></div>`}).join('');
+ if(board.status==='CLOSED')host.querySelectorAll('.kanban-col').forEach(c=>c.classList.add('readonly'));
+ if(selectedTaskId&&!tasks.some(t=>t.id===selectedTaskId))closeTaskDetail();else if(selectedTaskId)openTaskDetail(selectedTaskId);
+}
+function openTaskDetail(id){const task=DATA.tasks.find(t=>t.id===id);if(!task)return;selectedTaskId=id;const board=DATA.boards.find(b=>b.id===task.board_id);const user=DATA.users.find(u=>u.id===task.user_id);$('detailTitle').textContent=task.title;$('detailKey').textContent=`TASK-${task.id.slice(0,8)}`;$('detailAssignee').textContent=user?.display_name||user?.name||'Unassigned';$('detailBoard').textContent=board?.name||'—';$('detailCreated').textContent=task.creation_time||'—';$('detailStatus').textContent=task.status;$('detailDescription').textContent=task.description||'No description provided.';$('detailStatusSelect').value=task.status;$('detailStatusSelect').disabled=board?.status!=='OPEN';$('taskDetail').classList.add('open');$('taskDetail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function closeTaskDetail(){selectedTaskId=null;$('taskDetail')?.classList.remove('open');}
+async function saveDetailStatus(){if(!selectedTaskId)return;try{const status=$('detailStatusSelect').value;await api('/api/tasks/status/','PATCH',{id:selectedTaskId,status});toast('Task status updated');await loadData();openTaskDetail(selectedTaskId)}catch(e){toast(e.message,true)}}
+async function moveTask(id,status){const task=DATA.tasks.find(t=>t.id===id);if(!task||task.status===status)return;const board=DATA.boards.find(b=>b.id===task.board_id);if(board?.status!=='OPEN'){toast('Tasks on a closed board cannot be updated',true);return}try{await api('/api/tasks/status/','PATCH',{id,status});toast(`Moved “${task.title}” to ${status==='OPEN'?'To do':status==='IN_PROGRESS'?'In progress':'Done'}`);await loadData()}catch(e){toast(e.message,true);await loadData()}}
+$('kanbanBoardSelect').addEventListener('change',()=>{closeTaskDetail();renderKanban()});
+$('kanbanBoard').addEventListener('dragstart',e=>{const card=e.target.closest('.task-card');if(!card)return;draggedTaskId=card.dataset.taskId;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedTaskId)});
+$('kanbanBoard').addEventListener('dragend',e=>{e.target.closest('.task-card')?.classList.remove('dragging');document.querySelectorAll('.kanban-col').forEach(c=>c.classList.remove('drag-over'));draggedTaskId=null});
+$('kanbanBoard').addEventListener('dragover',e=>{const col=e.target.closest('.kanban-col');if(!col)return;e.preventDefault();col.classList.add('drag-over');e.dataTransfer.dropEffect='move'});
+$('kanbanBoard').addEventListener('dragleave',e=>{const col=e.target.closest('.kanban-col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('drag-over')});
+$('kanbanBoard').addEventListener('drop',e=>{const col=e.target.closest('.kanban-col');if(!col)return;e.preventDefault();col.classList.remove('drag-over');const id=e.dataTransfer.getData('text/plain')||draggedTaskId;if(id)moveTask(id,col.dataset.status)});
+$('kanbanBoard').addEventListener('click',e=>{const card=e.target.closest('.task-card');if(card)openTaskDetail(card.dataset.taskId)});
+
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function bindForm(id,url,method,transform,success){$(id).addEventListener('submit',async e=>{e.preventDefault();try{const payload=transform?transform(formData(e.target)):formData(e.target);await api(url,method,payload);toast(success||'Saved successfully');e.target.reset();await loadData()}catch(err){toast(err.message,true)}})}
+bindForm('createUser','/api/users/create/','POST',null,'User created');bindForm('updateUser','/api/users/update/','PATCH',d=>({id:d.id,user:{display_name:d.display_name}}),'User updated');bindForm('createTeam','/api/teams/create/','POST',null,'Team created');bindForm('createBoard','/api/boards/create/','POST',null,'Board created');
+$('createTask').addEventListener('submit',async e=>{e.preventDefault();const data=formData(e.target);try{await api('/api/tasks/create/','POST',data);$('kanbanBoardSelect').value=data.board_id;toast('Task created');e.target.reset();await loadData()}catch(err){toast(err.message,true)}});
+bindForm('updateTask','/api/tasks/status/','PATCH',null,'Task status updated');
+// Read-only user and team actions use the existing Django endpoints.
+$('describeUser').addEventListener('submit',async e=>{e.preventDefault();try{const data=await api('/api/users/describe/','POST',{id:$('describeUserSelect').value});$('describeUserResult').textContent=JSON.stringify(data,null,2);toast('User details loaded')}catch(err){toast(err.message,true)}});
+$('userTeamsForm').addEventListener('submit',async e=>{e.preventDefault();try{const rows=await api('/api/users/teams/','POST',{id:$('userTeamsSelect').value});$('userTeamsResult').innerHTML=table(rows,[{label:'Team',key:'name'},{label:'Description',key:'description'},{label:'Created',key:'creation_time'}]);toast('User teams loaded')}catch(err){toast(err.message,true)}});
+$('describeTeam').addEventListener('submit',async e=>{e.preventDefault();try{const data=await api('/api/teams/describe/','POST',{id:$('describeTeamSelect').value});const admin=DATA.users.find(u=>u.id===data.admin);$('describeTeamResult').textContent=JSON.stringify({...data,admin:admin?`${admin.display_name} (@${admin.name})`:data.admin},null,2);toast('Team details loaded')}catch(err){toast(err.message,true)}});
+$('teamUsersForm').addEventListener('submit',async e=>{e.preventDefault();try{const rows=await api('/api/teams/users/','POST',{id:$('teamUsersSelect').value});$('teamUsersResult').innerHTML=table(rows,[{label:'Display name',key:'display_name'},{label:'Username',key:'name'},{label:'User ID',key:'id'}]);toast('Team members loaded')}catch(err){toast(err.message,true)}});
+bindForm('updateTeam','/api/teams/update/','PATCH',d=>{const team={};if(d.name.trim())team.name=d.name.trim();if(d.description.trim())team.description=d.description.trim();if(d.admin)team.admin=d.admin;if(!Object.keys(team).length)throw new Error('Enter at least one field to update');return {id:d.id,team}},'Team updated');
+
+async function changeMembers(action){const team=$('memberTeam').value;const users=[...$('memberUsers').selectedOptions].map(o=>o.value);if(!team||!users.length){toast('Choose a team and at least one user',true);return}try{await api(`/api/teams/${action==='add'?'add-users':'remove-users'}/`,'POST',{id:team,users});toast(action==='add'?'Members added':'Members removed');await loadData()}catch(e){toast(e.message,true)}}
+async function boardAction(action){const id=$('boardSelect').value;if(!id){toast('Choose a board first',true);return}try{const result=await api(`/api/boards/${action==='close'?'close':'export'}/`,'POST',{id});toast(action==='close'?'Board closed':`Export created: ${result.out_file}`);await loadData()}catch(e){toast(e.message,true)}}
+document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab))}));
+loadData();
+</script></body></html>
